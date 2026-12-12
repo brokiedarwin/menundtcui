@@ -13,7 +13,19 @@ local core_gui = game:GetService("CoreGui")
 
 local local_player = players.LocalPlayer
 
-local mouse = local_player:GetMouse()
+local mouse = {X = 0,Y = 0,Move = {Connect = function(thisfunc) table.insert(mouse.Move.connects,thisfunc) end,connects = {}}}
+
+user_input_service.InputChanged:Connect(function(input)
+    if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+		local p = input.Position
+        Mouse.X = p.X
+		Mouse.Y = p.Y
+		for _,fun in mouse.Move.connects do
+			spawn(function()pcall(fun)end)
+		end
+    end
+end)
+user_input_service.Inp
 
 if not getgenv().color_scheme then
 	getgenv().color_schemes = {
