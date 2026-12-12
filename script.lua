@@ -13,7 +13,21 @@ local core_gui = game:GetService("CoreGui")
 
 local local_player = players.LocalPlayer
 
-local mouse = {X = 0,Y = 0,Move = {Connect = function(thisfunc) table.insert(mouse.Move.connects,thisfunc) end,connects = {}}}
+local mouse = {
+	X = 0,
+	Y = 0,
+	Move = {
+		Connect = function(thisfunc) 
+			local i = table.insert(mouse.Move.connects,thisfunc) 
+			return {
+				Disconnect = function()
+					table.remove(mouse.Move.connects,i) 
+				end
+			} 
+		end,
+		connects = {}
+	}
+}
 
 user_input_service.InputChanged:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
