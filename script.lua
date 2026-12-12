@@ -25,7 +25,6 @@ user_input_service.InputChanged:Connect(function(input)
 		end
     end
 end)
-user_input_service.Inp
 
 if not getgenv().color_scheme then
 	getgenv().color_schemes = {
